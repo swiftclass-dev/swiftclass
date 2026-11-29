@@ -1,4 +1,23 @@
 async function agendasGen(){
+
+    if(localStorage.getItem('swcAgendas') === null) {
+        localStorage.setItem('swcAgendas', JSON.stringify([
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [], // classes ^
+            [] // general purpose
+        ]))
+    }
+
     let baseContent = document.getElementById('baseContent')
     baseContent.classList.add('agendasGrid')
 
@@ -200,24 +219,6 @@ async function agendasGen(){
     })
 
     // Are we excited? LKJASLDIOQWDJQWDAJSOLIDJQWIO AGENDAS OIJQAWOIDQJDJQOIDQWJ YEAHHHHHHHHHHH IOQWJDQWIOQDJQWIODI D WOOO
-
-    if(localStorage.getItem('swcAgendas') == null) {
-        localStorage.setItem('swcAgendas', JSON.stringify([
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [], // classes ^
-            [] // general purpose
-        ]))
-    }
 
     let mainHead = document.createElement('div')
     mainHead.classList.add('agendasStickHeader')

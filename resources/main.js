@@ -1,7 +1,7 @@
 window.currentMenu = 'SwiftClass'
 window.contextMenuActive = false
 
-window.swiftClassVersion = "1.0.0-release"
+window.swiftClassVersion = "1.0.1-hotfix"
 
 document.getElementById("branding1").textContent += " " + window.swiftClassVersion
 
