@@ -67,6 +67,10 @@ async function closeMenuOnMouse(event){
         return
     }
 
+    if(event.target.parentElement !== null && event.target.parentElement.classList.contains('contextMenuOpen')){
+        return
+    }
+
     closeMenu(event)
 }
 

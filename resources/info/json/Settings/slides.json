@@ -11,7 +11,7 @@
   },
   {
     "title": "Importing and Exporting an Instance",
-    "body": "The Data Management tab houses the most interesting part of the settings menu.\nBy exporting your SwiftClass instance, it saves ALL of your data to a file.\nYou can take that file and import it on any device in SwiftClass and your data will be present there.\nI recommend emailing the file to yourself or using Google Drive to move it between devices.",
+    "body": "The Data Management tab houses the most interesting part of the settings menu.\nBy exporting your SwiftClass instance, it saves ALL of your data to a file.\nYou can take that file and import it on any device in SwiftClass and your data will be present there.\nI recommend emailing the file to yourself or using Google Drive to move it between devices.\n\nIf ever necessary, a data reset button is also available.",
     "image": "resources/info/images/Settings/imptexpt.png"
   },
   {

@@ -293,6 +293,7 @@ class Setting {
 
                     let i = document.createElement('input')
                     i.type = 'text'
+                    i.placeholder = "Currently the default blue gradient"
                     i.value = extractSetting('Background Image/Color')
                     i.id = 'backgroundImageInput'
 
@@ -348,7 +349,11 @@ class Setting {
 
                         let i = document.createElement('input')
                         i.type = 'color'
-                        i.value = extractSetting('Background Image/Color')
+                        i.value = "#000000"
+                        let settingsLoad = localStorage.getItem('swcsettings')
+                        settingsLoad = JSON.parse(settingsLoad)
+                        settingsLoad[settingsLoad.indexOf('Background Image/Color') + 1] = "#000000"
+                        localStorage.setItem('swcsettings', JSON.stringify(settingsLoad))
                         i.id = 'backgroundColorInput'
 
                         i.classList.add('colorInput')
@@ -387,6 +392,12 @@ class Setting {
 
                         let i = document.createElement('input')
                         i.type = 'text'
+                        i.value = "Change This"
+                        i.placeholder = "Currently the default blue gradient"
+                        let settingsLoad = localStorage.getItem('swcsettings')
+                        settingsLoad = JSON.parse(settingsLoad)
+                        settingsLoad[settingsLoad.indexOf('Background Image/Color') + 1] = "Change This"
+                        localStorage.setItem('swcsettings', JSON.stringify(settingsLoad))
                         i.value = extractSetting('Background Image/Color')
                         i.id = 'backgroundImageInput'
 
@@ -762,4 +773,19 @@ async function generateImportExport() {
     b2.appendChild(d2)
 
     baseContent.appendChild(b2)
+
+    // Data clearing tool
+
+    let clearDataButton = document.createElement('div')
+    clearDataButton.classList.add('dataClearButton')
+    clearDataButton.textContent = 'Clear Data'
+    clearDataButton.addEventListener('click', () => {
+        if(!confirm("This will clear all data from SwiftClass. Are you sure you'd like to do this?")) return
+        if(!confirm("Unless it's a new school year, you should really need to do this. Are you totally sure clearing all saved info here is a good idea?")) return
+
+        localStorage.clear()
+        location.reload()
+
+    })
+    baseContent.appendChild(clearDataButton)
 }

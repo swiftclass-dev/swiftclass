@@ -417,6 +417,7 @@ class ContextMenu {
 
                         })
 
+                        e.value = "Task"
                         this.data[index] = e.value
 
                         if(this.itemValues[index] != "") dropdown.value = this.itemValues[index]
@@ -439,7 +440,16 @@ class ContextMenu {
                         let options = []
 
                         JSON.parse(localStorage.getItem('swcClasses')).forEach((value, index) => {
-                            if(Number(extractSetting("Number of Available Periods")) > index) options.push(value.name)
+                            if(Number(extractSetting("Number of Available Periods")) > index) {
+
+                                if(value.name !== undefined){
+                                    options.push(value.name)
+                                }
+                                else{
+                                    options.push("Unset Class")
+                                }
+
+                            }
                         })
 
                         options.push('General Purpose')
@@ -469,11 +479,21 @@ class ContextMenu {
 
                         })
 
-                        if(this.itemValues[index] != "") dropdown.value = this.itemValues[index]
+                        if(this.itemValues[index] != "") {
+                            dropdown.value = dropdown.childNodes[this.itemValues[index]].value
+                            this.data[index] = dropdown.value
+                        }
+
+                        console.log(this.data[index])
 
                         dropdown.addEventListener('change', (event) => {
 
-                            this.data[index] = event.target.value
+                            if(event.target.value !== 'Unset Class'){
+                                this.data[index] = event.target.value
+                            }
+                            else{
+                                this.data[index] = null
+                            }
 
                         })
 
@@ -481,7 +501,8 @@ class ContextMenu {
 
                         contextMenu.appendChild(document.createElement('hr'))
 
-                        this.data[index] = e.value
+                        if(dropdown.value != "Unset Class") this.data[index] = dropdown.value
+                        else this.data[index] = null
 
                         break;
                     }
@@ -493,7 +514,9 @@ class ContextMenu {
 
                         l.textContent = "What date does this apply to?:"
 
-                        if(this.itemValues[index] == "") e.value = "2027-01-01"
+
+                        if(this.itemValues[index] == "") e.value = new Date().toISOString().split('T')[0]
+                        else e.value = this.itemValues[index]
 
                         this.data[index] = e.value
 
@@ -519,6 +542,7 @@ class ContextMenu {
                         l.textContent = "What time of day does this apply to?:"
 
                         if(this.itemValues[index] == "") e.value = "23:59"
+                        else e.value = this.itemValues[index]
 
                         this.data[index] = e.value
 
@@ -570,6 +594,13 @@ class ContextMenu {
                     alert("Please fill out all fields.")
                     console.log(this.data)
                     invalid = true
+                }
+
+                if(this.menuItems.includes('subjectOfChoice')){
+                    if(this.data.includes("")){
+                        alert("Fill out all fields.")
+                        invalid = true
+                    }
                 }
 
                 if (invalid) return

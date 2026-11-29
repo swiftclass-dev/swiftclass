@@ -1,9 +1,9 @@
 {
-  "title": "Tune your channel to <em>swiftclass.app</em> on December 1st.",
+  "title": "Welcome to SwiftClass's full feature-complete release!",
   "body": [
-    "<strong>SwiftClass will be in a fully usable, 1.0.0 state on 12/1.</strong>",
-    "It's going to be a dashboard for students with a calendar and link system.",
-    "Don't worry about logins, everything is saved on your device."
+    "<strong>Since the project's start in May of this year, I've been hoping SwiftClass can change people's workflows for the better.</strong>",
+    "If you need assistance with the app that the slideshows can't provide, email me at <a href=\"mailto:support@swiftclass.app\">support@swiftclass.app</a>!",
+    "As always, SwiftClass's data is only saved to your device. There are no cookies, trackers, or anything of the like. Have fun!"
   ],
   "image": true
 }

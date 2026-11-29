@@ -409,3 +409,14 @@ div {
     font-size: clamp(1px, 1.5vmin, 1132px);
     color: rgba(var(--c3), 0.85);
 }
+
+
+a {
+    all: unset;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+a:hover {
+    color: rgb(var(--c2));
+}

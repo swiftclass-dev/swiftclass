@@ -1,7 +1,7 @@
 window.currentMenu = 'SwiftClass'
 window.contextMenuActive = false
 
-window.swiftClassVersion = "0.8.2f"
+window.swiftClassVersion = "1.0.0-release"
 
 document.getElementById("branding1").textContent += " " + window.swiftClassVersion
 
@@ -264,7 +264,7 @@ async function updateMenus(...args) {
                 visitedMenus.push(window.currentMenu)
                 localStorage.setItem('visitedMenus', JSON.stringify(visitedMenus))
                 console.log("New menu visited: " + window.currentMenu)
-                // play info slides
+                showInfoSlides("./resources/info/json/" + window.currentMenu)
             } else {
                 if (!window.currentMenu.includes('Settings')) {
                     visitedMenus.push('Settings')

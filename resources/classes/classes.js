@@ -78,7 +78,10 @@ async function classGen(custom){
                     'Class Creator',
                     ['', '', '', '#FFFFFF'])
                 newClass.then((newClass) => {
-                    if(newClass[0] == "General Purpose") alert("You can name your classes a lot of things. This is the one thing you can't."); return;
+                    if(newClass[0] == "General Purpose"){
+                        alert("You can name your classes a lot of things. This is the one thing you can't.")
+                        return
+                    }
 
                     let jsonRead = localStorage.getItem('swcClasses')
                     console.log(window.classToAdd)
@@ -241,7 +244,10 @@ async function classGen(custom){
                         c.link,
                         c.color
                     ]).then((newClass) => {
-                    if(newClass[0] == "General Purpose") alert("You can name your classes a lot of things. This is the one thing you can't."); return;
+                    if(newClass[0] == "General Purpose"){
+                        alert("You can name your classes a lot of things. This is the one thing you can't.")
+                        return
+                    }
 
                         let jsonRead = JSON.parse(localStorage.getItem('swcClasses'))
 
@@ -262,10 +268,19 @@ async function classGen(custom){
             deleteButton.textContent = "Delete Class"
             buttonsTrack.appendChild(deleteButton)
             deleteButton.addEventListener('click', (event) => {
-                if(!confirm("Are you sure you want to delete this class? This will not remove the links associated with the period.")) return
+                if(!confirm("Are you sure you want to delete this class? This clears all agenda items and links created under its name.")) return
                 let jsonRead = JSON.parse(localStorage.getItem('swcClasses'))
                 jsonRead[i] = {}
+
+                let linksJson = JSON.parse(localStorage.getItem('swcLinks'))
+                linksJson[0][i] = [i, []]
+
+                let agendasJson = JSON.parse(localStorage.getItem('swcAgendas'))
+                agendasJson[i]= []
+
                 localStorage.setItem('swcClasses', JSON.stringify(jsonRead))
+                localStorage.setItem('swcLinks', JSON.stringify(linksJson))
+                localStorage.setItem('swcAgendas', JSON.stringify(agendasJson))
                 updateMenus()
             })
 

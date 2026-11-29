@@ -1,7 +1,17 @@
 [
   {
-    "title": "This is a placeholder slideshow to make the errors go away :)",
-    "body": "Read the title!!!!!!!!!!!!!",
-    "image": "./resources/info/images/default.png"
+    "title": "The Agendas Menu",
+    "body": "The pinnacle of SwiftClass.\n This is where you can add agenda items. I may add a link feature to agenda items soon enough. \nMake sure you have your classes set up in the Classes menu before adding agenda items.",
+    "image": "./resources/info/images/Agendas/agendas.png"
+  },
+  {
+    "title": "Adding an Item",
+    "body": "On the right side of the menu, there is a button for adding an agenda item. \nFill out that form and you'll have an agenda item!\nThe difference between a task and event is simple. A task has a due date, so that would be something like a worksheet or essay.\nAn event is something happens at a certain time, but doesn't have a deadline. It just happens. Think of a holiday or birthday.",
+    "image": "./resources/info/images/Agendas/add.png"
+  },
+  {
+    "title": "Some Tips",
+    "body": "Agenda items are always sorted chronologically by the date associated with them.\nYou can select what time range you want to see agenda items for using the toolbar.\nIf you're having a hard time finding an agenda item, try using the jump tool to go to a certain date.",
+    "image": "./resources/info/images/Agendas/agendas.png"
   }
 ]

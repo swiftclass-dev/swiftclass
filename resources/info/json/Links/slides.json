@@ -1,7 +1,22 @@
 [
   {
-    "title": "This is a placeholder slideshow to make the errors go away :)",
-    "body": "Read the title!!!!!!!!!!!!!",
-    "image": "./resources/info/images/default.png"
+    "title": "This is the Links Menu.",
+    "body": "This is a remake of an old Better Classlink feature, if you were around for that. \nYou can add hyperlinks for any relevant website to your classes.",
+    "image": "resources/info/images/Links/links.png"
+  },
+  {
+    "title": "Basics of the Links Menu",
+    "body": "Hopefully, you've already learned how to use the Classes Menu. \nIf not, go over there to set up your information. It's essential for Links to work. \nClick on any section on the left with a class's name on it to start making links for it. The rest is simple.",
+    "image": "resources/info/images/Links/links.png"
+  },
+  {
+    "title": "Greater Customization",
+    "body": "If you have personal work that isn't affiliated with your classes, SwiftClass has you covered! \nYou can create a custom section and put your links there too.",
+    "image": "resources/info/images/Links/custom.png"
+  },
+  {
+    "title": "Common Links",
+    "body": "To help you put the swift in SwiftClass, on the top right of the Links Menu, there are 8 common link options you can add.\nI personally recommend adding the most essential sites, like Google Classroom and Canvas. \nYou can also add your own links, if you want to. Just try and put the most general sites there.",
+    "image": "resources/info/images/Links/common.png"
   }
 ]
