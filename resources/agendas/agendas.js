@@ -315,9 +315,10 @@ async function placeAgendaItems(){
         }
         case "1 Month":
         {
-            endDate.setMonth(todayDate.getMonth() + 1)
             endDate.setDate(1)
+            endDate.setMonth(todayDate.getMonth() + 1)
             endDate.setHours(0, 0, 0, 0)
+
             todayDate.setDate(1)
             todayDate.setMonth(todayDate.getMonth() - 1)
             todayDate.setHours(0, 0, 0, 0)
