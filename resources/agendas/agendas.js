@@ -197,7 +197,7 @@ async function agendasGen(){
 
     rightSect.appendChild(addItemButton);
 
-  ["1 Day", "1 Week", "2 Weeks", "1 Month", "6 Months", "All Time"].forEach(type => {
+  ["1 Day", "1 Week", "2 Weeks", "30 Days", "180 Days", "All Time"].forEach(type => {
         let clickable = document.createElement('div')
         clickable.classList.add('agendasControlButton')
 
@@ -313,24 +313,21 @@ async function placeAgendaItems(){
             todayDate.setHours(0, 0, 0, 0)
             break;
         }
-        case "1 Month":
+        case "30 Days":
         {
-            endDate.setDate(1)
-            endDate.setMonth(todayDate.getMonth() + 1)
+            endDate.setDate(todayDate.getDate() + 30)
             endDate.setHours(0, 0, 0, 0)
 
-            todayDate.setDate(1)
-            todayDate.setMonth(todayDate.getMonth() - 1)
+            todayDate.setDate(todayDate.getDate() - 30)
             todayDate.setHours(0, 0, 0, 0)
             break;
         }
-        case "6 Months":
+        case "180 Days":
         {
-            endDate.setMonth(todayDate.getMonth() + 6)
-            endDate.setDate(1)
+            endDate.setDate(todayDate.getDate() + 180)
             endDate.setHours(0, 0, 0, 0)
-            todayDate.setDate(1)
-            todayDate.setMonth(todayDate.getMonth() - 6)
+
+            todayDate.setDate(todayDate.getDate() - 180)
             todayDate.setHours(0, 0, 0, 0)
             break;
         }
