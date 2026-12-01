@@ -386,6 +386,10 @@ class agendaVisual {
 
     render(){
 
+        if(this.period > Number(extractSetting('Number of Available Periods') - 1) && this.period != 12){
+            return
+        }
+
         let foundation = document.createElement('div')
         foundation.classList.add('agendaItem')
 

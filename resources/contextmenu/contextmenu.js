@@ -479,9 +479,13 @@ class ContextMenu {
 
                         })
 
-                        if(this.itemValues[index] != "") {
+                        if(this.itemValues[index] != "" && this.itemValues[index] != 12) {
                             dropdown.value = dropdown.childNodes[this.itemValues[index]].value
                             this.data[index] = dropdown.value
+                        }
+                        else{
+                            if(this.itemValues[index] == 12) dropdown.value = "General Purpose"
+                            else dropdown.value = "Unset Class"
                         }
 
                         console.log(this.data[index])

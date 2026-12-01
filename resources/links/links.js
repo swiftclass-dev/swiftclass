@@ -136,9 +136,27 @@ function linksGen(...args) {
 
                 if(classLinks[0].length == 0){
                     let noLinksText = document.createElement('span')
-                    noLinksText.textContent = "This class's section has no links. Use the button below to add one."
+
+                    if(extractSetting("Show Class Page in Links Tab") == "false") noLinksText.textContent = "This class's section has no links. Use the button below to add one."
                     noLinksText.classList.add('noLinksText')
                     linksTab.appendChild(noLinksText)
+                    
+                }
+
+                // creating a link for the class page
+
+                if(extractSetting("Show Class Page in Links Tab") == "true"){
+
+                    let linkClickable = document.createElement('div')
+                    linkClickable.classList.add('linkClickable')
+                    linkClickable.textContent = "Class Page"
+
+                    linkClickable.addEventListener('click', (event) => {
+                        window.open(JSON.parse(localStorage.getItem('swcClasses'))[window.linkPeriod].link)
+                    })
+
+                    linksTab.appendChild(linkClickable)
+
                 }
 
                 classLinks[0].forEach((link) => {

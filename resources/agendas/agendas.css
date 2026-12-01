@@ -97,6 +97,7 @@
     align-self: center;
     justify-self: end;
     overflow-y: auto;
+    overflow-x: hidden;
     min-height: 0;
 }
 
@@ -168,12 +169,14 @@
 
 .agendaItem {
     width: fit-content;
+    max-width: 98%;
     height: fit-content;
     padding: 1%;
     border-radius: 5px;
     transition: 0.25s ease;
     display: inline-block;
     margin: 0.5%;
+    overflow: hidden;
 }
 
 .agendaItem:hover {

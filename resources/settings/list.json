@@ -40,5 +40,12 @@
         "header": "Data Management",
         "name": "!ignore",
         "type": "!ignore"
+    },
+    {
+        "header": "Class Control",
+        "name": "Show Class Page in Links Tab",
+        "type": "bool",
+        "description": "Determines whether any given class page is a clickable link in the class's section in Links.",
+        "value": "true"
     }
 ]
