@@ -157,7 +157,10 @@ async function agendasGen(){
 
                 let targetPeriod = 0
 
-                if(data[2] !== "General Purpose"){
+                if(typeof data[2] == 'number'){
+                    targetPeriod = data[2]
+                }
+                else if(data[2] !== "General Purpose" && data[2] != null){
                     JSON.parse(localStorage.getItem('swcClasses')).forEach((item, index) => {
                         if(item.name == data[2]){
                             targetPeriod = index
@@ -165,9 +168,7 @@ async function agendasGen(){
                     })
                 }
                 else{
-
                     targetPeriod = 12
-
                 }
 
                 let jsonRead = JSON.parse(localStorage.getItem("swcAgendas"))
@@ -528,7 +529,10 @@ class agendaVisual {
 
                     let targetPeriod = 0
 
-                    if(data[2] !== "General Purpose"){
+                    if(typeof data[2] == 'number'){
+                        targetPeriod = data[2]
+                    }
+                    else if(data[2] !== "General Purpose" && data[2] != null){
                         JSON.parse(localStorage.getItem('swcClasses')).forEach((item, index) => {
                             if(item.name == data[2]){
                                 targetPeriod = index

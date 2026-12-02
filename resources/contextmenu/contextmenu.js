@@ -443,16 +443,16 @@ class ContextMenu {
                             if(Number(extractSetting("Number of Available Periods")) > index) {
 
                                 if(value.name !== undefined){
-                                    options.push(value.name)
+                                    options.push({ value: String(index), text: value.name })
                                 }
                                 else{
-                                    options.push("Unset Class")
+                                    options.push({ value: "unset", text: "Unset Class" })
                                 }
 
                             }
                         })
 
-                        options.push('General Purpose')
+                        options.push({ value: "12", text: 'General Purpose' })
 
                         // ------------------------ //
 
@@ -469,34 +469,37 @@ class ContextMenu {
                         dropdown.classList.add('contextDropdown');
                         dropdown.id = 'eventSelect';
 
-                        options.forEach(type => {
+                        options.forEach(option => {
 
                             let opt = document.createElement('option')
-                            opt.value = type
-                            opt.textContent = type
+                            opt.value = option.value
+                            opt.textContent = option.text
 
                             dropdown.appendChild(opt)
 
                         })
 
-                        if(this.itemValues[index] != "" && this.itemValues[index] != 12) {
-                            dropdown.value = dropdown.childNodes[this.itemValues[index]].value
-                            this.data[index] = dropdown.value
+                        if(this.itemValues[index] !== "" && this.itemValues[index] != 12) {
+                            dropdown.value = String(this.itemValues[index])
+                            this.data[index] = Number.isNaN(Number(dropdown.value)) ? dropdown.value : Number(dropdown.value)
                         }
                         else{
-                            if(this.itemValues[index] == 12) dropdown.value = "General Purpose"
-                            else dropdown.value = "Unset Class"
+                            if(this.itemValues[index] == 12) dropdown.value = "12"
+                            else dropdown.value = "unset"
                         }
 
                         console.log(this.data[index])
 
                         dropdown.addEventListener('change', (event) => {
 
-                            if(event.target.value !== 'Unset Class'){
-                                this.data[index] = event.target.value
+                            if(event.target.value === 'unset'){
+                                this.data[index] = null
+                            }
+                            else if(event.target.value === '12'){
+                                this.data[index] = 12
                             }
                             else{
-                                this.data[index] = null
+                                this.data[index] = Number(event.target.value)
                             }
 
                         })
@@ -505,8 +508,9 @@ class ContextMenu {
 
                         contextMenu.appendChild(document.createElement('hr'))
 
-                        if(dropdown.value != "Unset Class") this.data[index] = dropdown.value
-                        else this.data[index] = null
+                        if(dropdown.value === "unset") this.data[index] = null
+                        else if(dropdown.value === "12") this.data[index] = 12
+                        else this.data[index] = Number(dropdown.value)
 
                         break;
                     }
