@@ -113,7 +113,6 @@ async function agendasGen(){
 
     let jumper = document.createElement('div')
     jumper.classList.add('agendaJumpTool')
-    controlBar.appendChild(jumper)
 
     let jumpText = document.createElement('div')
     jumpText.classList.add('agendaJumpText')
@@ -218,6 +217,8 @@ async function agendasGen(){
         })
 
     })
+
+    controlBar.appendChild(jumper)
 
     // Are we excited? LKJASLDIOQWDJQWDAJSOLIDJQWIO AGENDAS OIJQAWOIDQJDJQOIDQWJ YEAHHHHHHHHHHH IOQWJDQWIOQDJQWIODI D WOOO
 
@@ -516,7 +517,7 @@ class agendaVisual {
         editButton.classList.add('contextMenuOpen')
 
         let removeButton = document.createElement('div')
-        removeButton.innerHTML = `<i class="fa-solid fa-x"></i>`
+        removeButton.innerHTML = `<i class="fa-solid fa-square-check"></i>`
         removeButton.classList.add('removalButton')
         controlTrack.appendChild(removeButton)
 
@@ -580,7 +581,7 @@ class agendaVisual {
                 jsonRead[this.period].splice(this.position, 1)
                 localStorage.setItem("swcAgendas", JSON.stringify(jsonRead))
 
-                if(!confirm ("Are you sure you want to delete this item?")){return}
+                if(!confirm ("Are you sure you want to check off this item?")){return}
 
                 updateMenus()
             }

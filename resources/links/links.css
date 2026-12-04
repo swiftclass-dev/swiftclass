@@ -156,12 +156,10 @@
 
 .linkClickable:hover {
     background-color: rgba(var(--c2), 0.5);
-    scale: 1.05;
 }
 
 .linkClickable:active {
     background-color: rgba(var(--c2), 0.6);
-    scale: 0.95;
 }
 
 .controlTrack {
@@ -240,12 +238,10 @@
 .commonLinkClickable:hover {
     background: rgb(var(--c2));
     cursor: pointer;
-    transform: scale(1.05);
 }
 
 .commonLinkClickable:active {
     background: rgb(var(--c2));
-    transform: scale(0.95);
 }
 
 .commonTabText {

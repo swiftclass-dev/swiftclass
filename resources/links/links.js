@@ -173,7 +173,7 @@ function linksGen(...args) {
 
                     let removalButton = document.createElement('div')
                     removalButton.classList.add('removalButton')
-                    removalButton.innerHTML = '<i class="fa-solid fa-x contextMenuOpen"></i>'
+                    removalButton.innerHTML = '<i class="fa-solid fa-trash contextMenuOpen"></i>'
                     controlTrack.appendChild(removalButton)
 
                     let editButton = document.createElement('div')
@@ -310,7 +310,7 @@ function linksGen(...args) {
                 let removalButton = document.createElement('div')
                 removalButton.classList.add('removalButton')
                 removalButton.classList.add('contextMenuOpen')
-                removalButton.innerHTML = '<i class="fa-solid fa-x"></i>'
+                removalButton.innerHTML = '<i class="fa-solid fa-trash"></i>'
                 controlTrack.appendChild(removalButton)
                 removalButton.addEventListener('click', (event) => {
                     event.stopPropagation()
@@ -409,7 +409,7 @@ function linksGen(...args) {
         let removalButton = document.createElement('div')
         removalButton.classList.add('removalButton')
         removalButton.classList.add('contextMenuOpen')
-        removalButton.innerHTML = '<i class=\"fa-solid fa-x\"></i>'
+        removalButton.innerHTML = '<i class=\"fa-solid fa-trash\"></i>'
         controlTrack.appendChild(removalButton)
         removalButton.addEventListener('click', (event) => {
             event.stopPropagation()
@@ -594,7 +594,7 @@ function linksGen(...args) {
                 updateMenus() 
             })
 
-            removalButton.innerHTML = '<i class="fa-solid fa-x"></i>'
+            removalButton.innerHTML = '<i class="fa-solid fa-trash"></i>'
             controlTrack.appendChild(removalButton)
             controlTrack.appendChild(editButton)
 
